@@ -427,11 +427,11 @@ async def device_status(request: Request) -> Any:
     if n == 0:
         return templates.TemplateResponse(
             request, "device_status.html",
-            {"state": "offline", "title": "Dotty offline (sleep / WiFi drop)"},
+            {"state": "offline", "title": "Joi offline (sleep / WiFi drop)"},
         )
     return templates.TemplateResponse(
         request, "device_status.html",
-        {"state": "online", "title": f"Dotty online ({n} device)"},
+        {"state": "online", "title": f"Joi online ({n} device)"},
     )
 
 
@@ -578,7 +578,7 @@ async def play_song(request: Request, filename: str = Form(...)) -> Any:
                 return {"ok": True, "sent": base, "response": f"playing {base}"}
             if r.status_code == 503 and "no device connected" in r.text:
                 return {"ok": False, "error":
-                        "Dotty isn't connected right now — try again in a few seconds."}
+                        "Joi isn't connected right now — try again in a few seconds."}
             return {"ok": False, "error": f"HTTP {r.status_code}: {r.text[:200]}"}
         except Exception as exc:
             return {"ok": False, "error": str(exc)}
@@ -644,7 +644,7 @@ async def say(request: Request, text: str = Form(...)) -> Any:
     if not text:
         return templates.TemplateResponse(
             request, "say_result.html",
-            {"ok": False, "error": "Empty message — type something for Dotty to say."},
+            {"ok": False, "error": "Empty message — type something for Joi to say."},
         )
     if len(text) > 500:
         return templates.TemplateResponse(
@@ -1236,8 +1236,8 @@ async def manifest() -> JSONResponse:
     # excluded "/ui" itself, which is what start_url resolves to. Using
     # "/ui" (no trailing slash) covers both /ui and /ui/anything as in-scope.
     return JSONResponse({
-        "name": "Dotty Dashboard",
-        "short_name": "Dotty",
+        "name": "Joi Dashboard",
+        "short_name": "Joi",
         "start_url": "/ui",
         "scope": "/ui",
         "display": "standalone",
@@ -1360,15 +1360,15 @@ async def status_strip(request: Request, placement: str = "header") -> Any:
         last_seen_ts = _stackchan_last_seen()
         if last_seen_ts is None:
             sc_status = "unknown"
-            sc_tip = "Dotty: no voice activity today"
+            sc_tip = "Joi: no voice activity today"
         else:
             age = time.time() - last_seen_ts
             if age < 600:
-                sc_status, sc_tip = "ok", f"Dotty: active {_humanize_age(age)} ago"
+                sc_status, sc_tip = "ok", f"Joi: active {_humanize_age(age)} ago"
             elif age < 86400:
-                sc_status, sc_tip = "warn", f"Dotty: idle {_humanize_age(age)} ago"
+                sc_status, sc_tip = "warn", f"Joi: idle {_humanize_age(age)} ago"
             else:
-                sc_status, sc_tip = "bad", f"Dotty: stale {_humanize_age(age)} ago"
+                sc_status, sc_tip = "bad", f"Joi: stale {_humanize_age(age)} ago"
 
         # Downgrade the dot when the perception sensors have gone quiet
         # past the bridge staleness threshold (face/sound bus, not voice).
@@ -1390,7 +1390,7 @@ async def status_strip(request: Request, placement: str = "header") -> Any:
             if stale_devs and sc_status in ("ok", "unknown"):
                 sc_status = "warn"
                 sc_tip = (
-                    f"Dotty: perception sensors stale "
+                    f"Joi: perception sensors stale "
                     f"({len(stale_devs)}/{len(pstate)} dev) — "
                     f"firmware bus may be hung"
                 )
@@ -1414,7 +1414,7 @@ async def status_strip(request: Request, placement: str = "header") -> Any:
             {"slug": "server", "label": "server",
              "status": xz_status, "title": xz_tip.replace("unraid:", "server:")},
             {"slug": "robot",  "label": "robot",
-             "status": sc_status, "title": sc_tip.replace("Dotty:", "robot:")},
+             "status": sc_status, "title": sc_tip.replace("Joi:", "robot:")},
         ]
     else:
         cpu_c = _cpu_temp_c()

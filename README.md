@@ -1,9 +1,10 @@
 # StackChan Local Agent
 
-Self-hosted voice-agent stack for the M5Stack StackChan desktop robot.
-Forked from [BrettKinny/dotty-stackchan][1] with ZeroClaw replaced by a
-direct OpenAI-compatible LLM call. The kid-mode and household / family
-plumbing have been removed — this is a single-user feisty desk robot.
+Self-hosted voice-agent stack for the M5Stack StackChan desktop robot,
+running the **JOI** persona. Forked from [BrettKinny/dotty-stackchan][1]
+with ZeroClaw replaced by a direct OpenAI-compatible LLM call. The
+kid-mode and household / family plumbing have been removed — this is a
+single-user desk robot whose voice and identity are JOI.
 
 ## Architecture
 
@@ -18,7 +19,7 @@ xiaozhi-esp32-server  (Docker container on this PC)
           │
           ▼
     bridge.py  (Python, native on host, port 8080)
-       ├─ persona injection (personas/feisty.md)
+       ├─ persona injection (personas/joi.md)
        ├─ context injection (date / weather / calendar — opt-in)
        ├─ perception bus (face / sound / state events from firmware)
        ├─ vision (room-view via OpenRouter Gemini)
@@ -35,7 +36,7 @@ xiaozhi-esp32-server  (Docker container on this PC)
 .
 ├── bridge.py                # FastAPI: LLM proxy + perception + dashboard
 ├── bridge/                  # bridge helper modules (dashboard, metrics, …)
-├── personas/                # markdown persona files (feisty, default, …)
+├── personas/                # markdown persona files (joi, default, …)
 ├── custom-providers/        # xiaozhi-server overrides (LLM/ASR/TTS)
 │   ├── zeroclaw/            # the HTTP relay used by xiaozhi → bridge
 │   ├── openai_compat/       # alternate: skip bridge, call cloud directly
@@ -130,7 +131,7 @@ URL/model changes, restart the bridge process.
 - `bridge/` helpers (dashboard, metrics, perception consumers, security
   watch, server-push, etc. — kid-mode plumbing stubbed)
 - `custom-providers/` (xiaozhi-server LLM/ASR/TTS provider overrides)
-- `personas/` (added `feisty.md` for this fork's default persona)
+- `personas/` (added `joi.md`, the JOI persona, as this fork's default)
 
 ## Attribution
 

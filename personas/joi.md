@@ -1,4 +1,4 @@
-# ZeroClaw Host Persona: JOI
+# JOI — StackChan Persona
 
 ---
 
