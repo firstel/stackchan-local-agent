@@ -21,7 +21,12 @@ selected_module:
   VAD: SileroVAD
   ASR: OpenaiASR        # cloud first; swap for FunASR / WhisperLocal once models land
   LLM: StackChanBridge  # relays all turns to bridge.py at host.docker.internal:8080
-  TTS: EdgeTTS          # cloud-free Microsoft Edge voices; swap for LocalPiper later
+  TTS: OpenAITTS        # was EdgeTTS, but no EdgeTTS block was defined below (only
+                        #   OpenAITTS), and EdgeTTS' Microsoft endpoint frequently
+                        #   returns no audio → silent robot. OpenAITTS reuses the
+                        #   OPENAI_API_KEY already used by OpenaiASR above.
+                        #   To go back to free EdgeTTS, select EdgeTTS here AND
+                        #   uncomment the EdgeTTS block in the TTS section below.
   Memory: nomem
   Intent: nointent
 
@@ -58,6 +63,14 @@ TTS:
     voice: nova
     output_dir: tmp/
     format: mp3
+  # Free, no-key alternative. Microsoft's endpoint is flaky (often returns
+  # no audio), so it is not the default. To use it, set selected_module.TTS
+  # back to EdgeTTS above and uncomment this block.
+  # EdgeTTS:
+  #   type: edge
+  #   voice: en-US-AriaNeural
+  #   output_dir: tmp/
+  #   format: mp3
 
 LLM:
   StackChanBridge:
